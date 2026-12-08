@@ -1,3 +1,7 @@
+# Importa requests para consumir la API REST externa con Autenticación Básica
+import requests
+# Importa configuración global de settings.py
+from django.conf import settings
 # Importa Paginator para dividir los destinos en páginas
 from django.core.paginator import Paginator
 # Importa la excepción Http404 para lanzar errores de recurso no encontrado
@@ -72,6 +76,28 @@ def gallery(request):
     # Obtiene los objetos correspondientes a la página solicitada
     destinos_paginados = paginator.get_page(page_number)
 
+    # Consume el método GET de la API externa autenticándose con Basic Auth
+    api_destinos = []
+    api_disponible = False
+    api_error = None
+    api_url = getattr(settings, 'API_DESTINOS_URL', 'http://127.0.0.1:8001/api/destinos/')
+    api_user = getattr(settings, 'API_BASIC_USER', 'api_user')
+    api_password = getattr(settings, 'API_BASIC_PASSWORD', 'api_password123')
+
+    try:
+        respuesta = requests.get(
+            api_url,
+            auth=(api_user, api_password),
+            timeout=3,
+        )
+        if respuesta.status_code == 200:
+            api_destinos = respuesta.json()
+            api_disponible = True
+        else:
+            api_error = f'La API respondió con estado HTTP {respuesta.status_code}.'
+    except requests.RequestException:
+        api_error = 'No se pudo conectar con la API en este momento. Verifique que esté ejecutándose.'
+
     # Diccionario de contexto que se envía a la plantilla gallery.html
     context = {
         'destinos': destinos_paginados,
@@ -79,6 +105,9 @@ def gallery(request):
         'zonas': zonas,
         'categoria_actual': categoria_actual,
         'zona_actual': zona_actual,
+        'api_destinos': api_destinos,
+        'api_disponible': api_disponible,
+        'api_error': api_error,
     }
     # Renderiza la plantilla gallery/gallery.html con los datos filtrados y paginados
     return render(request, 'gallery/gallery.html', context)
