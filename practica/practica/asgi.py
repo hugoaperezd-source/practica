@@ -1,16 +1,17 @@
 """
-ASGI config for practica project.
+Configuración ASGI para el proyecto practica.
 
-It exposes the ASGI callable as a module-level variable named ``application``.
-
-For more information on this file, see
-https://docs.djangoproject.com/en/6.1/howto/deployment/asgi/
+Expone la variable ``application`` para servidores web modernos (asíncronos).
 """
 
+# Importa os para manejar variables de entorno
 import os
 
+# Importa la función de Django que crea la aplicación ASGI
 from django.core.asgi import get_asgi_application
 
+# Indica dónde está el archivo settings.py del proyecto si no se ha definido antes
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'practica.settings')
 
+# Crea el objeto principal de la aplicación web para que el servidor ASGI lo pueda ejecutar
 application = get_asgi_application()

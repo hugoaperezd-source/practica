@@ -76,38 +76,51 @@ def gallery(request):
     # Obtiene los objetos correspondientes a la página solicitada
     destinos_paginados = paginator.get_page(page_number)
 
-    # Consume el método GET de la API externa autenticándose con Basic Auth
+    # --- INICIO DE CONEXIÓN A LA API EXTERNA ---
+    # Lista vacía donde guardaremos los destinos que nos devuelva la API
     api_destinos = []
+    # Bandera (Verdadero/Falso) para saber si la API respondió correctamente
     api_disponible = False
+    # Variable para guardar un mensaje de error amigable si algo falla al conectar
     api_error = None
+    # Lee la URL de la API desde settings.py (o usa la dirección local si no está configurada)
     api_url = getattr(settings, 'API_DESTINOS_URL', 'http://127.0.0.1:8001/api/destinos/')
+    # Lee el usuario de la API desde settings.py
     api_user = getattr(settings, 'API_BASIC_USER', 'api_user')
+    # Lee la contraseña de la API desde settings.py
     api_password = getattr(settings, 'API_BASIC_PASSWORD', 'api_password123')
 
+    # Intentamos conectarnos a la API; usamos try/except para que la página no se caiga si la API está apagada
     try:
+        # Hace una petición GET (pedir datos) a la URL, enviando usuario/contraseña y esperando máximo 3 segundos
         respuesta = requests.get(
             api_url,
             auth=(api_user, api_password),
             timeout=3,
         )
+        # El código HTTP 200 significa "OK, todo salió bien"
         if respuesta.status_code == 200:
+            # Convierte el texto JSON que devolvió la API en una lista de Python que podemos usar en el HTML
             api_destinos = respuesta.json()
+            # Marcamos que la API sí está disponible para mostrar las tarjetas en la plantilla
             api_disponible = True
         else:
+            # Si respondió con otro código (ej: 401 contraseña incorrecta o 404 no encontrado), guardamos el aviso
             api_error = f'La API respondió con estado HTTP {respuesta.status_code}.'
     except requests.RequestException:
+        # Si no hubo internet, la API estaba apagada o tardó más de 3 segundos, capturamos el error aquí
         api_error = 'No se pudo conectar con la API en este momento. Verifique que esté ejecutándose.'
 
-    # Diccionario de contexto que se envía a la plantilla gallery.html
+    # Diccionario de contexto: aquí metemos todas las variables que queremos enviar al archivo gallery.html
     context = {
-        'destinos': destinos_paginados,
-        'categorias': categorias,
-        'zonas': zonas,
-        'categoria_actual': categoria_actual,
-        'zona_actual': zona_actual,
-        'api_destinos': api_destinos,
-        'api_disponible': api_disponible,
-        'api_error': api_error,
+        'destinos': destinos_paginados,       # Los destinos de nuestra base de datos (ya paginados)
+        'categorias': categorias,             # Lista de categorías para los botones de filtro
+        'zonas': zonas,                       # Lista de zonas para los botones de filtro
+        'categoria_actual': categoria_actual, # Categoría elegida actualmente (o None si no hay)
+        'zona_actual': zona_actual,           # Zona elegida actualmente (o None si no hay)
+        'api_destinos': api_destinos,         # Lista de destinos traídos desde la API externa
+        'api_disponible': api_disponible,     # True si la API funcionó, False si falló
+        'api_error': api_error,               # Texto del error (solo si algo salió mal)
     }
     # Renderiza la plantilla gallery/gallery.html con los datos filtrados y paginados
     return render(request, 'gallery/gallery.html', context)

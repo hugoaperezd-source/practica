@@ -138,53 +138,53 @@
         </div> <!-- Fin de la fila de paginación -->
         {% endif %} <!-- Fin de la condición has_other_pages -->
 
-        <!-- Sección de Destinos consumidos desde la API REST (GET + Autenticación Básica) -->
-        <div class="row justify-content-center mt-5 pt-4 border-top">
-            <div class="col-lg-10">
-                <div class="text-center mb-4">
-                    <h3 class="text-uppercase fw-bold mb-2">Destinos desde la API REST</h3>
-                    <p class="text-muted small mb-0">
-                        Datos obtenidos en tiempo real mediante <code>GET</code> con Autenticación Básica HTTP.
+        <!-- Sección inferior: muestra destinos recomendados traídos desde el servidor externo (API) -->
+        <div class="row justify-content-center mt-5 pt-4 border-top"> <!-- Fila centrada con margen arriba y línea separadora -->
+            <div class="col-lg-10"> <!-- Columna que ocupa 10 de 12 espacios en pantallas grandes -->
+                <div class="text-center mb-4"> <!-- Caja con texto centrado y espacio abajo -->
+                    <h3 class="text-uppercase fw-bold mb-2">Destinos Recomendados</h3> <!-- Título en mayúsculas y negrita -->
+                    <p class="text-muted small mb-0"> <!-- Subtítulo en gris y letra pequeña -->
+                        Experiencias y valoraciones compartidas por nuestra comunidad de viajeros.
                     </p>
-                </div>
+                </div> <!-- Fin del encabezado de esta sección -->
 
-                {% if api_disponible %}
-                    <div class="row">
-                        {% for item in api_destinos %}
-                            <div class="col-md-4 mb-4">
-                                <div class="card h-100 shadow-sm border-primary">
-                                    <div class="card-body d-flex flex-column">
-                                        <div class="d-flex justify-content-between align-items-start mb-2">
-                                            <h5 class="card-title fw-bold mb-0">{{ item.nombre }}</h5>
-                                            <span class="badge bg-secondary text-white ms-2">{{ item.zona }}</span>
-                                        </div>
-                                        <p class="card-text text-muted small mb-2">{{ item.descripcion }}</p>
-                                        <div class="bg-light p-2 rounded mb-3 flex-grow-1 border-start border-4 border-primary">
-                                            <p class="card-text fst-italic text-dark small mb-0">"{{ item.comentario }}"</p>
-                                        </div>
-                                        <div class="mb-2">
-                                            <span class="badge rounded-pill bg-primary text-white">#{{ item.categoria }}</span>
-                                        </div>
-                                        <div class="d-flex justify-content-between align-items-center mt-auto pt-2 border-top">
-                                            <span class="badge bg-warning text-dark">★ {{ item.calificacion }} / 5.0</span>
-                                            <small class="text-muted fw-semibold">Por: {{ item.autor }}</small>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        {% empty %}
-                            <div class="col-12 text-center text-muted">
-                                <p>La API no devolvió destinos registrados.</p>
-                            </div>
-                        {% endfor %}
-                    </div>
-                {% else %}
-                    <div class="alert alert-warning text-center" role="alert">
-                        {{ api_error }}
-                    </div>
-                {% endif %}
-            </div>
-        </div>
+                {% if api_disponible %} <!-- Pregunta a Django: ¿se logró conectar bien con el servidor externo? -->
+                    <div class="row"> <!-- Fila de Bootstrap para acomodar las tarjetas una al lado de la otra -->
+                        {% for item in api_destinos %} <!-- Recorre uno por uno cada destino que llegó en la lista -->
+                            <div class="col-md-4 mb-4"> <!-- Cada tarjeta ocupa 4 de 12 columnas (3 tarjetas por fila) -->
+                                <div class="card h-100 shadow-sm border-primary"> <!-- Tarjeta de igual altura (h-100), sombra suave y borde azul -->
+                                    <div class="card-body d-flex flex-column"> <!-- Cuerpo de la tarjeta ordenado en columna vertical -->
+                                        <div class="d-flex justify-content-between align-items-start mb-2"> <!-- Fila superior: nombre a la izquierda, zona a la derecha -->
+                                            <h5 class="card-title fw-bold mb-0">{{ item.nombre }}</h5> <!-- Muestra el nombre del destino -->
+                                            <span class="badge bg-secondary text-white ms-2">{{ item.zona }}</span> <!-- Etiqueta gris con la zona geográfica -->
+                                        </div> <!-- Fin de la fila superior -->
+                                        <p class="card-text text-muted small mb-2">{{ item.descripcion }}</p> <!-- Muestra la descripción corta del lugar -->
+                                        <div class="bg-light p-2 rounded mb-3 flex-grow-1 border-start border-4 border-primary"> <!-- Caja gris claro con barra azul al lado para el comentario -->
+                                            <p class="card-text fst-italic text-dark small mb-0">"{{ item.comentario }}"</p> <!-- Comentario del viajero en cursiva -->
+                                        </div> <!-- Fin de la caja del comentario -->
+                                        <div class="mb-2"> <!-- Espacio para la etiqueta de categoría -->
+                                            <span class="badge rounded-pill bg-primary text-white">#{{ item.categoria }}</span> <!-- Pastilla azul con la categoría -->
+                                        </div> <!-- Fin de la categoría -->
+                                        <div class="d-flex justify-content-between align-items-center mt-auto pt-2 border-top"> <!-- Pie de tarjeta empujado al fondo (mt-auto) con línea arriba -->
+                                            <span class="badge bg-warning text-dark">★ {{ item.calificacion }} / 5.0</span> <!-- Etiqueta amarilla con la nota en estrellas -->
+                                            <small class="text-muted fw-semibold">Por: {{ item.autor }}</small> <!-- Nombre de quien escribió la reseña -->
+                                        </div> <!-- Fin del pie de tarjeta -->
+                                    </div> <!-- Fin del cuerpo de la tarjeta -->
+                                </div> <!-- Fin de la tarjeta -->
+                            </div> <!-- Fin de la columna de la tarjeta -->
+                        {% empty %} <!-- Si la conexión funcionó, pero la lista vino vacía (0 destinos) -->
+                            <div class="col-12 text-center text-muted"> <!-- Mensaje centrado ocupando todo el ancho -->
+                                <p>No hay destinos recomendados disponibles por el momento.</p> <!-- Aviso de que no hay datos -->
+                            </div> <!-- Fin del mensaje vacío -->
+                        {% endfor %} <!-- Fin del ciclo que recorre los destinos -->
+                    </div> <!-- Fin de la fila de tarjetas -->
+                {% else %} <!-- Si NO se pudo conectar con el servidor externo (api_disponible es False) -->
+                    <div class="alert alert-warning text-center" role="alert"> <!-- Caja de alerta amarilla centrada -->
+                        {{ api_error }} <!-- Muestra el mensaje de error que envió Python desde views.py -->
+                    </div> <!-- Fin de la alerta -->
+                {% endif %} <!-- Fin de la pregunta if api_disponible -->
+            </div> <!-- Fin de la columna principal de esta sección -->
+        </div> <!-- Fin de la fila de destinos recomendados -->
 
     </div> <!-- Fin del contenedor principal -->
 </section> <!-- Fin de la sección de galería -->

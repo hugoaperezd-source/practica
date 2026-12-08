@@ -196,6 +196,17 @@ if not DEBUG:
     CSRF_COOKIE_SECURE = True
 
 # Configuración para consumir la API REST externa (Evaluación Final) con Autenticación Básica
+# Dirección web (URL) donde está escuchando la API de destinos; si no existe en .env, usa la ruta local por defecto
 API_DESTINOS_URL = os.environ.get('API_DESTINOS_URL', 'http://127.0.0.1:8001/api/destinos/')
+# Nombre de usuario para iniciar sesión en la API (Autenticación Básica HTTP)
 API_BASIC_USER = os.environ.get('API_BASIC_USER', 'api_user')
+# Contraseña del usuario para iniciar sesión en la API (Autenticación Básica HTTP)
+API_BASIC_PASSWORD = os.environ.get('API_BASIC_PASSWORD', 'api_password123')
+
+# Configuración para consumir la API REST externa (Evaluación Final) con Autenticación Básica
+# Dirección web (URL) donde está escuchando la API de destinos; si no existe en .env, usa la ruta local por defecto
+API_DESTINOS_URL = os.environ.get('API_DESTINOS_URL', 'http://127.0.0.1:8001/api/destinos/')
+# Nombre de usuario para iniciar sesión en la API (Autenticación Básica HTTP)
+API_BASIC_USER = os.environ.get('API_BASIC_USER', 'api_user')
+# Contraseña del usuario para iniciar sesión en la API (Autenticación Básica HTTP)
 API_BASIC_PASSWORD = os.environ.get('API_BASIC_PASSWORD', 'api_password123')

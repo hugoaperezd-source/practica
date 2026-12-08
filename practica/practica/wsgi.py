@@ -1,16 +1,17 @@
 """
-WSGI config for practica project.
+Configuración WSGI para el proyecto practica.
 
-It exposes the WSGI callable as a module-level variable named ``application``.
-
-For more information on this file, see
-https://docs.djangoproject.com/en/6.1/howto/deployment/wsgi/
+Expone la variable ``application`` para servidores web tradicionales (síncronos, como Gunicorn o Apache).
 """
 
+# Importa os para manejar variables de entorno
 import os
 
+# Importa la función de Django que crea la aplicación WSGI
 from django.core.wsgi import get_wsgi_application
 
+# Indica dónde está el archivo settings.py del proyecto si no se ha definido antes
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'practica.settings')
 
+# Crea el objeto principal de la aplicación web para que el servidor WSGI lo pueda ejecutar
 application = get_wsgi_application()
