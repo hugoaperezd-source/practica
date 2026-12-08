@@ -194,3 +194,8 @@ if not DEBUG:
     SECURE_SSL_REDIRECT = True
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
+
+# Configuración para consumir la API REST externa (Evaluación Final) con Autenticación Básica
+API_DESTINOS_URL = os.environ.get('API_DESTINOS_URL', 'http://127.0.0.1:8001/api/destinos/')
+API_BASIC_USER = os.environ.get('API_BASIC_USER', 'api_user')
+API_BASIC_PASSWORD = os.environ.get('API_BASIC_PASSWORD', 'api_password123')
